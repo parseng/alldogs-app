@@ -15,11 +15,13 @@
 </main>
 <script>
 // Ponte per l'accesso con Google: Supabase torna qui (indirizzo https, sempre accettato) con i dati dell'accesso
-// nella parte dopo "#", e io li passo all'app. Solo verso indirizzi dell'app (wagabondo://, il vecchio alldogs:// o exp:// di Expo Go),
-// mai verso siti: così i dati dell'accesso non possono finire altrove.
+// nella parte dopo "#", e io li passo all'app. Solo verso indirizzi dell'app (wagabondo://, oppure exp:// di Expo Go
+// per le prove), mai verso siti: così i dati dell'accesso non possono finire altrove.
+// (Questa pagina è pubblica: il perché della lista sta in SICUREZZA.md, le prove in tests/pagine-ponte.test.mjs.
+// Stessa lista in conferma.html.)
 (function () {
   var q = new URLSearchParams(location.search), torna = q.get("torna") || "wagabondo://accesso";
-  if (!/^(wagabondo|alldogs|exp|exps):\/\/[^\s#]*$/i.test(torna)) torna = "wagabondo://accesso";
+  if (!/^(wagabondo|exp|exps):\/\/[^\s#]*$/i.test(torna)) torna = "wagabondo://accesso";
   var dati = location.hash || "";
   if (!dati && q.get("code")) dati = "?code=" + encodeURIComponent(q.get("code"));
   if (q.get("error_description")) document.getElementById("msg").textContent = "Accesso non riuscito: " + q.get("error_description");

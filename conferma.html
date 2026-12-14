@@ -25,11 +25,12 @@ main{max-width:460px;padding-top:56px;text-align:center}
 <script>
 // Ponte per i link delle email (conferma dell'account, nuova password): Supabase torna qui (indirizzo https, sempre
 // accettato) con i dati dell'accesso dopo "#", e io li passo all'app. Solo verso indirizzi dell'app
-// (wagabondo:// nell'app vera, exp:// in Expo Go), mai verso siti: così i dati dell'accesso non possono finire altrove.
+// (wagabondo:// nell'app vera, exp:// in Expo Go per le prove), mai verso siti: così i dati dell'accesso non possono finire altrove.
+// (Stessa lista di accesso.html.)
 (function () {
   var q = new URLSearchParams(location.search), h = new URLSearchParams(location.hash.slice(1));
   var torna = q.get("torna") || "wagabondo://conferma";
-  if (!/^(wagabondo|alldogs|exp|exps):\/\/[^\s#]*$/i.test(torna)) torna = "wagabondo://conferma";
+  if (!/^(wagabondo|exp|exps):\/\/[^\s#]*$/i.test(torna)) torna = "wagabondo://conferma";
   var err = h.get("error_description") || q.get("error_description");
   var dati = location.hash || (q.get("code") ? "?code=" + encodeURIComponent(q.get("code")) : "");
   if (err) {
